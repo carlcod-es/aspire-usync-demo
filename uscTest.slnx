@@ -1,3 +1,5 @@
 <Solution>
   <Project Path="uscTest/uscTest.csproj" />
+  <Project Path="uscTest2/uscTest2.csproj" />
+  <Project Path="uscTest3/uscTest3.csproj" />
 </Solution>
