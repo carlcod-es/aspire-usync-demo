@@ -21,5 +21,7 @@ void AddUmbraco(string name, string projectPath) =>
     builder.AddDotnetProject(name, projectPath)
         .WithEnvironment("uSync__Publisher__Settings__AppId", syncAppId)
         .WithEnvironment("uSync__Publisher__Settings__AppKey", syncAppKey)
+        // Trust X-Forwarded-Proto, so logins work behind a proxy that ends HTTPS and calls the site over HTTP.
+        .WithEnvironment("ASPNETCORE_FORWARDEDHEADERS_ENABLED", "true")
         .WithExternalHttpEndpoints()
         .WithUrlForEndpoint("https", endpoint => new() { Url = "/umbraco", DisplayText = "Backoffice" });
